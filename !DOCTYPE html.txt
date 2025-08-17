@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serendipity Local - Authentic Sri Lanka Tourism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --peacock-blue: #005A94;
+            --deep-teal: #008080;
+            --sigiriya-gold: #D4AF37;
+            --lush-green: #4F7942;
+            --light-bg: #FDFCF9;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1596007383258-13271a5c6f5a?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-hover-effect {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .nav-link.active {
+            color: var(--peacock-blue);
+            font-weight: 600;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--sigiriya-gold);
+        }
+        .gallery-img {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+        .destination-card {
+            cursor: pointer;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--peacock-blue);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-bold text-[var(--peacock-blue)]" data-page="home">Serendipity Local</a>
+                <nav class="hidden md:flex items-center space-x-8" id="desktop-nav">
+                    <a href="#" class="nav-link text-gray-600 hover:text-[var(--peacock-blue)] transition active" data-page="home">Home</a>
+                    <a href="#" class="nav-link text-gray-600 hover:text-[var(--peacock-blue)] transition" data-page="destinations">Destinations</a>
+                    <a href="#" class="nav-link text-gray-600 hover:text-[var(--peacock-blue)] transition" data-page="planner">✨ AI Planner</a>
+                    <a href="#" class="nav-link text-gray-600 hover:text-[var(--peacock-blue)] transition" data-page="gallery">Gallery</a>
+                    <a href="#" class="nav-link text-gray-600 hover:text-[var(--peacock-blue)] transition" data-page="contact">Contact</a>
+                </nav>
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4"><a href="#" class="block py-2" data-page="home">Home</a><a href="#" class="block py-2" data-page="destinations">Destinations</a><a href="#" class="block py-2" data-page="planner">✨ AI Planner</a><a href="#" class="block py-2" data-page="gallery">Gallery</a><a href="#" class="block py-2" data-page="contact">Contact</a></div>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <section id="home-page" class="page-section">
+             <div class="hero-bg h-screen flex items-center justify-center text-white">
+                <div class="text-center px-4">
+                    <h1 class="text-4xl md:text-6xl font-bold" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.6);">Sri Lanka, Beyond the Postcard</h1>
+                    <p class="text-lg md:text-xl max-w-3xl mx-auto" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">Discover the heart of the island through authentic stays and experiences.</p>
+                    <a href="#" data-page="destinations" class="nav-button mt-8 inline-block bg-[var(--deep-teal)] text-white font-bold px-8 py-3 rounded-lg hover:bg-teal-700 transition-transform transform hover:scale-105">Start Exploring</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations Hub Page -->
+        <section id="destinations-page" class="page-section hidden">
+            <div class="bg-gray-50 pt-32 pb-24">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12"><h1 class="text-4xl md:text-5xl font-bold text-[var(--peacock-blue)]">Explore Destinations</h1><p class="text-gray-600 mt-3 max-w-2xl mx-auto">Click on a destination to discover the best local places to stay, eat, and visit.</p></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        <div class="destination-card" data-destination="galle-fort"><div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover-effect"><img src="https://images.unsplash.com/photo-1625927948998-995b5405088d?auto=format&fit=crop&w=400&q=80" class="w-full h-56 object-cover"><div class="p-6"><h3 class="text-2xl font-bold">Galle Fort</h3><p class="text-gray-600 text-sm">Historic ramparts, colonial charm, and chic boutiques.</p></div></div></div>
+                        <div class="destination-card" data-destination="ella"><div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover-effect"><img src="https://images.unsplash.com/photo-1553974322-c7663b6d7a5a?auto=format&fit=crop&w=400&q=80" class="w-full h-56 object-cover"><div class="p-6"><h3 class="text-2xl font-bold">Ella</h3><p class="text-gray-600 text-sm">Breathtaking views, hiking trails, and the famous Nine Arch Bridge.</p></div></div></div>
+                        <div class="destination-card" data-destination="kandy"><div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover-effect"><img src="https://images.unsplash.com/photo-1591063943633-a8d842d2ba16?auto=format&fit=crop&w=400&q=80" class="w-full h-56 object-cover"><div class="p-6"><h3 class="text-2xl font-bold">Kandy</h3><p class="text-gray-600 text-sm">The cultural capital, home to the sacred Temple of the Tooth.</p></div></div></div>
+                        <div class="destination-card" data-destination="weligama"><div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover-effect"><img src="https://images.unsplash.com/photo-1609130139984-a133f3db6139?auto=format&fit=crop&w=400&q=80" class="w-full h-56 object-cover"><div class="p-6"><h3 class="text-2xl font-bold">Weligama</h3><p class="text-gray-600 text-sm">A surfer's paradise with gentle waves perfect for beginners.</p></div></div></div>
+                        <div class="destination-card" data-destination="hiriketiya"><div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover-effect"><img src="https://images.unsplash.com/photo-1610492504359-59b259020b73?auto=format&fit=crop&w=400&q=80" class="w-full h-56 object-cover"><div class="p-6"><h3 class="text-2xl font-bold">Hiriketiya</h3><p class="text-gray-600 text-sm">Trendy horseshoe bay with great surf, yoga, and cafes.</p></div></div></div>
+                        <div class="destination-card" data-destination="anuradhapura"><div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover-effect"><img src="https://images.unsplash.com/photo-1598968596003-fd334764a431?auto=format&fit=crop&w=400&q=80" class="w-full h-56 object-cover"><div class="p-6"><h3 class="text-2xl font-bold">Anuradhapura</h3><p class="text-gray-600 text-sm">Explore the vast ancient city of stupas and sacred trees.</p></div></div></div>
+                        <div class="destination-card" data-destination="yala"><div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover-effect"><img src="https://images.unsplash.com/photo-1581553681221-10195a285c3e?auto=format&fit=crop&w=400&q=80" class="w-full h-56 object-cover"><div class="p-6"><h3 class="text-2xl font-bold">Yala</h3><p class="text-gray-600 text-sm">The island's premier national park for leopard safaris.</p></div></div></div>
+                        <div class="destination-card" data-destination="nuwara-eliya"><div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover-effect"><img src="https://images.unsplash.com/photo-1548013444-56c34a38a0a9?auto=format&fit=crop&w=400&q=80" class="w-full h-56 object-cover"><div class="p-6"><h3 class="text-2xl font-bold">Nuwara Eliya</h3><p class="text-gray-600 text-sm">"Little England," famed for its cool climate and tea estates.</p></div></div></div>
+                        <div class="destination-card" data-destination="ahangama"><div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover-effect"><img src="https://images.unsplash.com/photo-1563821364373-c335c038d10a?auto=format&fit=crop&w=400&q=80" class="w-full h-56 object-cover"><div class="p-6"><h3 class="text-2xl font-bold">Ahangama</h3><p class="text-gray-600 text-sm">Authentic surf town with iconic stilt fishermen.</p></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Individual Destination Pages -->
+        <div id="destination-detail-pages">
+            <section id="galle-fort-page" class="destination-detail-page hidden"></section>
+            <section id="ella-page" class="destination-detail-page hidden"></section>
+            <section id="kandy-page" class="destination-detail-page hidden"></section>
+            <section id="weligama-page" class="destination-detail-page hidden"></section>
+            <section id="hiriketiya-page" class="destination-detail-page hidden"></section>
+            <section id="anuradhapura-page" class="destination-detail-page hidden"></section>
+            <section id="yala-page" class="destination-detail-page hidden"></section>
+            <section id="nuwara-eliya-page" class="destination-detail-page hidden"></section>
+            <section id="ahangama-page" class="destination-detail-page hidden"></section>
+        </div>
+
+        <!-- AI Itinerary Planner Page -->
+        <section id="planner-page" class="page-section hidden">
+            <div class="bg-gray-50 pt-32 pb-24">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <h1 class="text-4xl md:text-5xl font-bold text-[var(--peacock-blue)]">✨ AI Itinerary Planner</h1>
+                        <p class="text-gray-600 mt-3 max-w-2xl mx-auto">Tell us about your dream trip, and our AI will craft a personalized Sri Lankan adventure just for you, focusing on authentic local experiences.</p>
+                    </div>
+                    <div class="max-w-4xl mx-auto bg-white p-8 md:p-10 rounded-xl shadow-lg">
+                        <div id="planner-form">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="trip-duration" class="block text-sm font-medium text-gray-700 mb-2">How many days is your trip?</label>
+                                    <input type="number" id="trip-duration" name="duration" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-[var(--sigiriya-gold)] focus:border-[var(--sigiriya-gold)]" placeholder="e.g., 7" min="2" max="21">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">What are your interests?</label>
+                                    <div id="interests-container" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                        <label class="flex items-center space-x-3"><input type="checkbox" value="Beaches" class="h-4 w-4 text-[var(--peacock-blue)] focus:ring-[var(--sigiriya-gold)] border-gray-300 rounded"><span>Beaches</span></label>
+                                        <label class="flex items-center space-x-3"><input type="checkbox" value="Wildlife & Safari" class="h-4 w-4 text-[var(--peacock-blue)] focus:ring-[var(--sigiriya-gold)] border-gray-300 rounded"><span>Wildlife & Safari</span></label>
+                                        <label class="flex items-center space-x-3"><input type="checkbox" value="Culture & History" class="h-4 w-4 text-[var(--peacock-blue)] focus:ring-[var(--sigiriya-gold)] border-gray-300 rounded"><span>Culture & History</span></label>
+                                        <label class="flex items-center space-x-3"><input type="checkbox" value="Hiking & Nature" class="h-4 w-4 text-[var(--peacock-blue)] focus:ring-[var(--sigiriya-gold)] border-gray-300 rounded"><span>Hiking & Nature</span></label>
+                                        <label class="flex items-center space-x-3"><input type="checkbox" value="Local Food" class="h-4 w-4 text-[var(--peacock-blue)] focus:ring-[var(--sigiriya-gold)] border-gray-300 rounded"><span>Local Food</span></label>
+                                        <label class="flex items-center space-x-3"><input type="checkbox" value="Surfing" class="h-4 w-4 text-[var(--peacock-blue)] focus:ring-[var(--sigiriya-gold)] border-gray-300 rounded"><span>Surfing</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center mt-8">
+                                <button id="generate-itinerary-btn" class="bg-[var(--deep-teal)] text-white font-bold px-8 py-3 rounded-lg hover:bg-teal-700 transition shadow-md text-lg">Generate My Trip</button>
+                            </div>
+                        </div>
+                        <div id="itinerary-result" class="hidden mt-8">
+                            <div id="loader-container" class="flex flex-col items-center justify-center py-10">
+                                <div class="loader"></div>
+                                <p class="mt-4 text-gray-600">Crafting your perfect journey...</p>
+                            </div>
+                            <div id="itinerary-content" class="prose lg:prose-xl max-w-none text-gray-700"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Page -->
+        <section id="gallery-page" class="page-section hidden">
+            <div class="bg-gray-50 pt-32 pb-24">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12"><h1 class="text-4xl md:text-5xl font-bold text-[var(--peacock-blue)]">Gallery</h1><p class="text-gray-600 mt-3 max-w-2xl mx-auto">A glimpse into the vibrant colors, stunning landscapes, and warm smiles of Sri Lanka.</p></div>
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        <div class="overflow-hidden rounded-lg"><img src="https://images.unsplash.com/photo-1553974322-c7663b6d7a5a?auto=format&fit=crop&w=600&q=80" alt="Scenic train ride through tea plantations" class="w-full h-full object-cover gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg col-span-1 md:col-span-2"><img src="https://images.unsplash.com/photo-1599459384360-392333015484?auto=format&fit=crop&w=600&q=80" alt="Blue whale tail in Mirissa" class="w-full h-full object-cover gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg"><img src="https://images.unsplash.com/photo-1591063943633-a8d842d2ba16?auto=format&fit=crop&w=600&q=80" alt="Dambulla Cave Temple statues" class="w-full h-full object-cover gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg"><img src="https://images.unsplash.com/photo-1581553681221-10195a285c3e?auto=format&fit=crop&w=600&q=80" alt="Leopard resting on a tree branch in Yala National Park" class="w-full h-full object-cover gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg"><img src="https://images.unsplash.com/photo-1548013444-56c34a38a0a9?auto=format&fit=crop&w=600&q=80" alt="A woman plucking tea leaves in Nuwara Eliya" class="w-full h-full object-cover gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg"><img src="https://images.unsplash.com/photo-1609130139984-a133f3db6139?auto=format&fit=crop&w=600&q=80" alt="Stilt fishermen at sunset in Ahangama" class="w-full h-full object-cover gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg row-span-1 md:row-span-2"><img src="https://images.unsplash.com/photo-1589921448392-0a1bddf058ad?auto=format&fit=crop&w=400&q=80" alt="A brightly decorated tuk-tuk on a street" class="w-full h-full object-cover gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg"><img src="https://images.unsplash.com/photo-1625927948998-995b5405088d?auto=format&fit=crop&w=600&q=80" alt="The lighthouse at Galle Fort" class="w-full h-full object-cover gallery-img"></div>
+                        <div class="overflow-hidden rounded-lg"><img src="https://images.unsplash.com/photo-1579359142247-e2b2a6a9bf3e?auto=format&fit=crop&w=600&q=80" alt="King coconuts for sale at a roadside stall" class="w-full h-full object-cover gallery-img"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact-page" class="page-section hidden">
+            <div class="bg-gray-50 pt-32 pb-24">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12"><h1 class="text-4xl md:text-5xl font-bold text-[var(--peacock-blue)]">Contact Us</h1><p class="text-gray-600 mt-3 max-w-2xl mx-auto">Have a question, a suggestion, or want to inquire about listing your business? We'd love to hear from you.</p></div>
+                    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-10 bg-white p-8 md:p-10 rounded-xl shadow-lg">
+                        <div><h3 class="text-2xl font-bold text-gray-800 mb-4">Get in Touch</h3><p class="text-gray-600 mb-6">Fill out the form, or contact us directly. We aim to respond to all inquiries within 24 hours.</p><div class="space-y-4"><div class="flex items-center"><svg class="w-5 h-5 text-[var(--peacock-blue)] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg><a href="mailto:hello@serendipitylocal.com" class="text-gray-700 hover:text-[var(--peacock-blue)]">hello@serendipitylocal.com</a></div><div class="flex items-center"><svg class="w-5 h-5 text-[var(--peacock-blue)] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg><span class="text-gray-700">+94 11 223 3445</span></div></div></div>
+                        <form>
+                            <div class="space-y-4">
+                                <div><label for="name" class="sr-only">Full Name</label><input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-[var(--sigiriya-gold)] focus:border-[var(--sigiriya-gold)]" placeholder="Your Name"></div>
+                                <div><label for="email" class="sr-only">Email Address</label><input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-[var(--sigiriya-gold)] focus:border-[var(--sigiriya-gold)]" placeholder="Your Email"></div>
+                                <div><label for="message" class="sr-only">Message</label><textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-[var(--sigiriya-gold)] focus:border-[var(--sigiriya-gold)]" placeholder="Your Message..."></textarea></div>
+                                <div class="text-right"><button type="submit" class="bg-[var(--peacock-blue)] text-white font-bold px-6 py-2 rounded-lg hover:bg-blue-800 transition shadow-md">Send Message</button></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 Serendipity Local. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Navigation and Page Switching Logic ---
+            const navLinks = document.querySelectorAll('.nav-link, .nav-button, header a[data-page]');
+            const mobileNavLinks = document.querySelectorAll('#mobile-menu a[data-page]');
+            const pages = document.querySelectorAll('.page-section');
+            const destinationDetailPages = document.querySelectorAll('.destination-detail-page');
+            const destinationCards = document.querySelectorAll('.destination-card');
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+
+            function hideAllPages() {
+                pages.forEach(p => p.classList.add('hidden'));
+                destinationDetailPages.forEach(p => p.classList.add('hidden'));
+            }
+
+            function switchPage(pageId) {
+                hideAllPages();
+                const targetPage = document.getElementById(pageId + '-page');
+                if (targetPage) targetPage.classList.remove('hidden');
+
+                desktopNav.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.page === pageId) link.classList.add('active');
+                });
+                
+                mobileMenu.classList.add('hidden');
+                window.scrollTo(0, 0);
+            }
+            
+            function showDestinationDetail(destinationId) {
+                hideAllPages();
+                const targetPage = document.getElementById(destinationId + '-page');
+                if (targetPage) targetPage.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+
+            [...navLinks, ...mobileNavLinks].forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchPage(link.dataset.page);
+                });
+            });
+
+            destinationCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    showDestinationDetail(card.dataset.destination);
+                });
+            });
+
+            // --- Gemini API Itinerary Planner Logic ---
+            const generateBtn = document.getElementById('generate-itinerary-btn');
+            const itineraryResultDiv = document.getElementById('itinerary-result');
+            const itineraryContentDiv = document.getElementById('itinerary-content');
+            const loaderContainer = document.getElementById('loader-container');
+
+            generateBtn.addEventListener('click', async () => {
+                const durationInput = document.getElementById('trip-duration');
+                const interestsCheckboxes = document.querySelectorAll('#interests-container input[type="checkbox"]:checked');
+                
+                const duration = durationInput.value;
+                if (!duration || duration < 2) {
+                    alert("Please enter a trip duration of at least 2 days.");
+                    return;
+                }
+
+                const selectedInterests = Array.from(interestsCheckboxes).map(cb => cb.value);
+                if (selectedInterests.length === 0) {
+                    alert("Please select at least one interest.");
+                    return;
+                }
+
+                itineraryResultDiv.classList.remove('hidden');
+                loaderContainer.style.display = 'flex';
+                itineraryContentDiv.innerHTML = '';
+                
+                const prompt = `You are an expert travel guide for Sri Lanka, specializing in authentic, local experiences that support small and medium-sized businesses. Create a personalized travel itinerary for a trip of ${duration} days. The traveler's main interests are: ${selectedInterests.join(', ')}. The itinerary must be detailed and engaging. For each day, suggest a primary location, specific activities, and recommend a type of local food to try. Structure the output clearly, with a heading for each day (e.g., "Day 1: Arrival and Coastal Charm"). Ensure the tone is exciting and inspiring. Do not include any pre-amble or concluding remarks, just the itinerary itself.`;
+
+                try {
+                    const apiKey = "";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                    const payload = { contents: [{ parts: [{ text: prompt }] }] };
+                    const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const result = await response.json();
+                    
+                    if (result.candidates && result.candidates.length > 0) {
+                        let text = result.candidates[0].content.parts[0].text;
+                        text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+                        itineraryContentDiv.innerHTML = `<h2 class="text-3xl font-bold text-[var(--peacock-blue)] mb-6">Your Personal Sri Lanka Itinerary</h2><div class="text-base">${text}</div><button onclick="resetPlanner()" class="mt-8 bg-gray-200 text-gray-700 font-semibold px-5 py-2 rounded-lg hover:bg-gray-300">Plan a New Trip</button>`;
+                    } else {
+                        throw new Error("No content received from API.");
+                    }
+                } catch (error) {
+                    console.error("Error calling Gemini API:", error);
+                    itineraryContentDiv.innerHTML = `<p class="text-red-500">Sorry, we couldn't generate your itinerary at this time. Please try again later.</p> <button onclick="resetPlanner()" class="mt-4 bg-gray-200 text-gray-700 font-semibold px-5 py-2 rounded-lg hover:bg-gray-300">Try Again</button>`;
+                } finally {
+                    loaderContainer.style.display = 'none';
+                }
+            });
+            
+            window.resetPlanner = () => {
+                itineraryResultDiv.classList.add('hidden');
+                itineraryContentDiv.innerHTML = '';
+                document.getElementById('trip-duration').value = '';
+                document.querySelectorAll('#interests-container input[type="checkbox"]').forEach(cb => cb.checked = false);
+            }
+            
+            // --- Populate Destination Pages ---
+            const destinationData = {
+                'galle-fort': {img: 'https://images.unsplash.com/photo-1597759231803-25a4f7f45a1f?auto=format&fit=crop&w=1200&q=80', title: 'Galle Fort', desc: "Step back in time within the fortified walls of Galle...", todo: `<li>Walk the Fort Ramparts at sunset</li>...`, eat: `<li><strong>Poonie's Kitchen:</strong>...</li>`, stay: `<li><strong>Fort Bazaar Hotel:</strong>...</li>`},
+                'ella': {img: 'https://images.unsplash.com/photo-1608791299599-059e5b3c004c?auto=format&fit=crop&w=1200&q=80', title: 'Ella', desc: "Nestled in the heart of Sri Lanka's Hill Country...", todo: `<li>Hike to the top of Ella Rock...</li>`, eat: `<li><strong>Cafe Chill:</strong>...</li>`, stay: `<li><strong>98 Acres Resort & Spa:</strong>...</li>`},
+                'kandy': {img: 'https://images.unsplash.com/photo-1591063943633-a8d842d2ba16?auto=format&fit=crop&w=1200&q=80', title: 'Kandy', desc: "Set on a plateau surrounded by mountains...", todo: `<li>Visit the Temple of the Tooth Relic</li>...`, eat: `<li><strong>Balaji Dosai:</strong>...</li>`, stay: `<li><strong>The Kandy House:</strong>...</li>`},
+                'weligama': {img: 'https://images.unsplash.com/photo-1589921448392-0a1bddf058ad?auto=format&fit=crop&w=1200&q=80', title: 'Weligama', desc: 'Meaning "sandy village," Weligama is the epicenter of surfing for beginners...', todo: `<li>Take a surf lesson...</li>`, eat: `<li><strong>Nomad Cafe & Boutique:</strong>...</li>`, stay: `<li><strong>Ceylon Sliders:</strong>...</li>`},
+                'hiriketiya': {img: 'https://images.unsplash.com/photo-1579292371239-9a02245a4505?auto=format&fit=crop&w=1200&q=80', title: 'Hiriketiya', desc: "Once a secret spot, Hiriketiya is now a bustling, beautiful horseshoe-shaped bay...", todo: `<li>Surf the left-hand point break</li>...`, eat: `<li><strong>Duni's Hoppers:</strong>...</li>`, stay: `<li><strong>Salt House:</strong>...</li>`},
+                'anuradhapura': {img: 'https://images.unsplash.com/photo-1626297059781-59a60f25b340?auto=format&fit=crop&w=1200&q=80', title: 'Anuradhapura', desc: "As the first ancient capital of Sri Lanka...", todo: `<li>Visit the sacred Sri Maha Bodhi tree</li>...`, eat: `<li><strong>Mango Mango:</strong>...</li>`, stay: `<li><strong>Ulagalla by Uga Escapes:</strong>...</li>`},
+                'yala': {img: 'https://images.unsplash.com/photo-1549973246-813b3a6d2a44?auto=format&fit=crop&w=1200&q=80', title: 'Yala National Park', desc: "Yala is Sri Lanka's most famous national park...", todo: `<li>Take a morning or full-day jeep safari</li>...`, eat: `<li><strong>Smoky Kitchen:</strong>...</li>`, stay: `<li><strong>Cinnamon Wild Yala:</strong>...</li>`},
+                'nuwara-eliya': {img: 'https://images.unsplash.com/photo-1613399151412-a15d5c81f4a1?auto=format&fit=crop&w=1200&q=80', title: 'Nuwara Eliya', desc: "Known as 'Little England,' Nuwara Eliya is a charming town...", todo: `<li>Visit a tea factory like Pedro Tea Estate</li>...`, eat: `<li><strong>Grand Indian:</strong>...</li>`, stay: `<li><strong>Heritance Tea Factory:</strong>...</li>`},
+                'ahangama': {img: 'https://images.unsplash.com/photo-1563821364373-c335c038d10a?auto=format&fit=crop&w=1200&q=80', title: 'Ahangama', desc: "Ahangama offers a more authentic, laid-back surf town experience...", todo: `<li>Surf the breaks at Kabalana or The Rock</li>...`, eat: `<li><strong>The Kip Cafe:</strong>...</li>`, stay: `<li><strong>The Lighthouse:</strong>...</li>`}
+            };
+
+            for (const [id, content] of Object.entries(destinationData)) {
+                const page = document.getElementById(`${id}-page`);
+                if(page) {
+                    page.innerHTML = `<div class="pt-32 pb-24 bg-white"><div class="container mx-auto px-6"><button class="back-to-destinations mb-8 text-[var(--peacock-blue)] font-semibold">&larr; Back to Destinations</button><img src="${content.img}" class="w-full h-64 md:h-96 object-cover rounded-2xl shadow-lg"><h1 class="text-4xl md:text-5xl font-bold text-[var(--peacock-blue)] mt-8">${content.title}</h1><p class="mt-4 text-lg text-gray-700 max-w-3xl">${content.desc}</p><div class="mt-12 grid md:grid-cols-3 gap-8"><div><h3 class="text-2xl font-bold text-gray-800 border-b-2 border-[var(--sigiriya-gold)] pb-2 mb-4">What to Do</h3><ul class="list-disc list-inside space-y-2 text-gray-600">${content.todo}</ul></div><div><h3 class="text-2xl font-bold text-gray-800 border-b-2 border-[var(--sigiriya-gold)] pb-2 mb-4">Where to Eat</h3><ul class="list-disc list-inside space-y-2 text-gray-600">${content.eat}</ul></div><div><h3 class="text-2xl font-bold text-gray-800 border-b-2 border-[var(--sigiriya-gold)] pb-2 mb-4">Local Stays</h3><ul class="list-disc list-inside space-y-2 text-gray-600">${content.stay}</ul></div></div></div></div>`;
+                }
+            }
+            
+            document.querySelectorAll('.back-to-destinations').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchPage('destinations');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
